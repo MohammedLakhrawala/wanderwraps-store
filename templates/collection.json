@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "category_nav": {
+      "type": "wander-category-nav",
+      "blocks": {
+        "custom": { "type": "category", "settings": { "label": "Custom", "link": "shopify://collections/custom", "featured": true } },
+        "full_printed": { "type": "category", "settings": { "label": "Full-printed", "link": "shopify://collections/full-printed", "featured": false } },
+        "marvel": { "type": "category", "settings": { "label": "Marvel", "link": "shopify://collections/marvels", "featured": false } },
+        "cartoon": { "type": "category", "settings": { "label": "Cartoon", "link": "shopify://collections/cartoons", "featured": false } },
+        "anime": { "type": "category", "settings": { "label": "Anime", "link": "/collections/Anime", "featured": false } },
+        "cars": { "type": "category", "settings": { "label": "Cars", "link": "shopify://collections/cars", "featured": false } },
+        "transparent": { "type": "category", "settings": { "label": "Transparent", "link": "shopify://collections/transparent", "featured": false } }
+      },
+      "block_order": ["custom", "full_printed", "marvel", "cartoon", "anime", "cars", "transparent"],
+      "settings": { "eyebrow": "Browse by design", "heading": "Find your travel style", "color_scheme": "scheme-1" }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": { "show_collection_description": true, "show_collection_image": true, "color_scheme": "scheme-2" }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": { "products_per_page": 24, "columns_desktop": 4, "color_scheme": "scheme-1", "image_ratio": "square", "image_shape": "default", "show_secondary_image": true, "show_vendor": false, "show_rating": false, "quick_add": "standard", "enable_filtering": true, "filter_type": "horizontal", "enable_sorting": true, "columns_mobile": "2", "padding_top": 20, "padding_bottom": 48 }
+    }
+  },
+  "order": ["category_nav", "banner", "product-grid"]
+}

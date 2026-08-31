@@ -1,0 +1,201 @@
+{% liquid
+  assign product_count = section.settings.products_to_show
+  assign first_tile_position = section.settings.model_tile_after
+  assign second_tile_position = section.settings.video_tile_after
+  assign editorial_collection = section.settings.collection
+  assign editorial_title = section.settings.title | downcase
+  assign product_video_layout = false
+  if section.settings.layout == 'products_video' or editorial_title contains 'new arrival'
+    assign product_video_layout = true
+  endif
+  if editorial_collection == blank
+    if editorial_title contains 'bestseller'
+      assign editorial_collection = collections['home-page']
+    elsif editorial_title contains 'new arrival'
+      assign editorial_collection = collections['all']
+    endif
+  endif
+  if editorial_collection == blank
+    assign editorial_collection = collections['all']
+  endif
+  assign editorial_products = editorial_collection.products
+  if section.settings.show_newest_first
+    assign editorial_products = editorial_products | sort: 'created_at' | reverse
+  endif
+%}
+
+<section class="wander-editorial color-{{ section.settings.color_scheme }} gradient">
+  <div class="wander-editorial__header page-width">
+    <h2 class="wander-editorial__title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+    <a class="wander-editorial__view-all link underlined-link" href="{{ editorial_collection.url | default: routes.all_products_collection_url }}">View all</a>
+  </div>
+
+  <div class="wander-editorial__grid">
+    {% if editorial_collection != blank and editorial_collection.products_count > 0 %}
+      {% for product in editorial_products limit: product_count %}
+        <article class="wander-editorial__product wander-home-card">
+          <a class="wander-home-card__link" href="{{ product.url }}">
+            <div class="wander-home-card__media">
+              {% if product.featured_media != blank %}
+                {{ product.featured_media | image_url: width: 800 | image_tag: class: 'wander-home-card__image', loading: 'lazy', widths: '280, 400, 600, 800' }}
+                {% if product.media[1] != blank %}
+                  {{ product.media[1] | image_url: width: 800 | image_tag: class: 'wander-home-card__image wander-home-card__image--alternate', loading: 'lazy', widths: '280, 400, 600, 800' }}
+                {% endif %}
+              {% endif %}
+              {% if product.compare_at_price > product.price %}<span class="wander-home-card__sale">Sale</span>{% endif %}
+            </div>
+            <div class="wander-home-card__details">
+              <h3 class="wander-home-card__title">{{ product.metafields.custom.display_name.value | default: product.title | escape }}</h3>
+              <p class="wander-home-card__price">
+                {% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}
+                <strong>{{ product.price | money }}</strong>
+              </p>
+            </div>
+          </a>
+        </article>
+
+        {% unless product_video_layout %}
+        {% if forloop.index == first_tile_position %}
+          <a class="wander-editorial__tile wander-editorial__tile--model" href="{{ section.settings.model_link | default: routes.all_products_collection_url }}">
+            {% if section.settings.model_image != blank %}
+              {{ section.settings.model_image | image_url: width: 1400 | image_tag: class: 'wander-editorial__media', loading: 'lazy', widths: '550, 750, 1000, 1400' }}
+            {% else %}
+              <img class="wander-editorial__media" src="{{ 'wanderwraps-model.png' | asset_url }}" alt="Travel with WanderWraps" width="1024" height="1536" loading="lazy">
+            {% endif %}
+            <span class="wander-editorial__tile-overlay"></span>
+            <span class="wander-editorial__tile-copy">
+              {% if section.settings.model_eyebrow != blank %}<span>{{ section.settings.model_eyebrow | escape }}</span>{% endif %}
+              {% if section.settings.model_heading != blank %}<strong>{{ section.settings.model_heading | escape }}</strong>{% endif %}
+            </span>
+          </a>
+        {% endif %}
+
+        {% if forloop.index == second_tile_position %}
+          <a class="wander-editorial__tile wander-editorial__tile--video" href="{{ section.settings.video_link | default: routes.all_products_collection_url }}">
+            {% if section.settings.feature_video != blank %}
+              {{ section.settings.feature_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'wander-editorial__media' }}
+            {% elsif section.settings.video_poster != blank %}
+              {{ section.settings.video_poster | image_url: width: 1400 | image_tag: class: 'wander-editorial__media', loading: 'lazy', widths: '550, 750, 1000, 1400' }}
+            {% else %}
+              <img class="wander-editorial__media wander-editorial__demo-motion" src="{{ 'wanderwraps-hero.png' | asset_url }}" alt="WanderWraps travel story" width="1536" height="1024" loading="lazy">
+            {% endif %}
+            <span class="wander-editorial__tile-overlay"></span>
+            <span class="wander-editorial__tile-copy">
+              {% if section.settings.video_eyebrow != blank %}<span>{{ section.settings.video_eyebrow | escape }}</span>{% endif %}
+              {% if section.settings.video_heading != blank %}<strong>{{ section.settings.video_heading | escape }}</strong>{% endif %}
+            </span>
+          </a>
+        {% endif %}
+        {% endunless %}
+      {% endfor %}
+
+      {% if product_video_layout %}
+        <a class="wander-editorial__tile wander-editorial__tile--video wander-editorial__tile--wide" href="{{ section.settings.video_link | default: routes.all_products_collection_url }}">
+          {% if section.settings.feature_video != blank %}
+            {{ section.settings.feature_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'wander-editorial__media' }}
+          {% elsif section.settings.video_poster != blank %}
+            {{ section.settings.video_poster | image_url: width: 2400 | image_tag: class: 'wander-editorial__media', loading: 'lazy', widths: '750, 1100, 1500, 2000, 2400' }}
+          {% else %}
+            <img class="wander-editorial__media wander-editorial__demo-motion" src="{{ 'wanderwraps-hero.png' | asset_url }}" alt="WanderWraps travel story" width="1536" height="1024" loading="lazy">
+          {% endif %}
+          <span class="wander-editorial__tile-overlay"></span>
+          <span class="wander-editorial__tile-copy">
+            {% if section.settings.video_eyebrow != blank %}<span>{{ section.settings.video_eyebrow | escape }}</span>{% endif %}
+            {% if section.settings.video_heading != blank %}<strong>{{ section.settings.video_heading | escape }}</strong>{% endif %}
+          </span>
+        </a>
+      {% endif %}
+
+    {% else %}
+      <p class="wander-editorial__empty page-width">Products will appear here once the selected collection contains available products.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .wander-editorial { padding:1.6rem 0 0; }
+  .wander-editorial__header { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding-bottom:1.25rem; }
+  .wander-editorial__title { margin:0; font-size:clamp(2rem, 3vw, 3.5rem); }
+  .wander-editorial__view-all { color:rgb(var(--color-foreground)); font-weight:700; white-space:nowrap; }
+  .wander-editorial__grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:2px; background:rgba(23,76,52,.08); }
+  .wander-editorial__product { min-width:0; background:rgb(var(--color-background)); }
+  .wander-home-card__link { display:block; color:rgb(var(--color-foreground)); text-decoration:none; background:rgb(var(--color-background)); }
+  .wander-home-card__media { position:relative; aspect-ratio:1 / 1; overflow:hidden; background:#fff; }
+  .wander-home-card__image { display:block; width:100%; height:100%; padding:1rem; object-fit:contain; transition:opacity .3s ease, transform .45s ease; }
+  .wander-home-card__image--alternate { position:absolute; inset:0; opacity:0; }
+  .wander-home-card__link:hover .wander-home-card__image:first-child { transform:scale(1.035); }
+  .wander-home-card__link:hover .wander-home-card__image--alternate { opacity:1; transform:scale(1.035); }
+  .wander-home-card__sale { position:absolute; top:1rem; right:1rem; display:grid; width:4.3rem; height:4.3rem; place-items:center; border:1px solid rgba(22,76,52,.12); border-radius:50%; background:#f2b748; box-shadow:0 .3rem .8rem rgba(0,0,0,.14); color:#173f2a; font-size:1.05rem; font-weight:700; text-transform:uppercase; }
+  .wander-home-card__details { padding:.9rem 1rem 1.15rem; }
+  .wander-home-card__title { display:-webkit-box; min-height:3.55rem; margin:0; overflow:hidden; color:#174c34; font-size:1.25rem; font-weight:650; line-height:1.35; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  .wander-home-card__price { display:flex; flex-wrap:wrap; gap:.7rem; margin:.55rem 0 0; color:#174c34; font-size:1.25rem; }
+  .wander-home-card__price s { color:rgba(var(--color-foreground),.45); }
+  .wander-editorial__tile { position:relative; display:block; height:21rem; min-height:0; overflow:hidden; color:#fff; background:#1e452e; grid-column:span 2; }
+  .wander-editorial__tile--model { height:auto; align-self:stretch; grid-row:span 2; }
+  .wander-editorial__media, .wander-editorial__tile video, .wander-editorial__placeholder { display:block; width:100%; height:100%; min-height:0; object-fit:cover; }
+  .wander-editorial__tile--model .wander-editorial__media { padding:2.4rem; object-fit:contain; object-position:center center; background:#e9e4da; }
+  .wander-editorial__tile--video .wander-editorial__media { object-fit:cover; object-position:center center; background:transparent; }
+  .wander-editorial__tile--video { height:32rem; }
+  .wander-editorial__tile--video:not(.wander-editorial__tile--wide) .wander-editorial__media { transform:scale(1.16); transform-origin:center 62%; }
+  .wander-editorial__tile--wide { grid-column:1 / -1; height:clamp(30rem, 34vw, 44rem); }
+  .wander-editorial__demo-motion { animation:wander-editorial-pan 10s ease-in-out infinite alternate; transform:scale(1.08); }
+  .wander-editorial__demo-card { display:flex; flex-direction:column; gap:.6rem; padding:1.25rem; color:rgb(var(--color-foreground)); text-decoration:none; font-size:1.6rem; font-weight:600; }
+  .wander-editorial__demo-card img { width:min(100%, 22rem); height:22rem; margin-inline:auto; object-fit:cover; background:#e7d8c2; }
+  .wander-editorial__demo-card small { color:rgba(var(--color-foreground),.7); font-size:1.35rem; font-weight:400; }
+  .wander-editorial__empty { padding:2rem 0 3rem; text-align:center; }
+  @keyframes wander-editorial-pan { from { object-position:35% 50%; } to { object-position:65% 50%; } }
+  .wander-editorial__tile-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.02) 30%, rgba(0,0,0,.58)); }
+  .wander-editorial__tile-copy { position:absolute; inset:auto 1.5rem 1.5rem; display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; max-width:70%; text-transform:uppercase; letter-spacing:.08em; font-size:1.1rem; }
+  .wander-editorial__tile-copy strong { font-size:clamp(2rem, 3.2vw, 4rem); line-height:.95; letter-spacing:-.04em; text-transform:none; }
+  @media screen and (min-width:750px) {
+    .wander-editorial__tile--model { margin-bottom:3.5rem; }
+  }
+  @media screen and (max-width: 749px) {
+    .wander-editorial__header { padding-inline:1.5rem; }
+    .wander-editorial__grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .wander-editorial__tile { grid-column:span 2; height:19rem; min-height:0; }
+    .wander-editorial__tile--model { height:24rem; grid-row:span 1; }
+    .wander-editorial__tile--model .wander-editorial__media { padding:1.2rem; }
+    .wander-editorial__tile--video { height:21rem; }
+    .wander-editorial__tile--wide { height:25rem; }
+    .wander-editorial__media, .wander-editorial__tile video, .wander-editorial__placeholder { min-height:0; }
+    .wander-home-card__image { width:100%; height:100%; padding:.65rem; }
+    .wander-editorial__demo-card img { width:100%; height:auto; aspect-ratio:1 / 1; }
+    .wander-editorial__demo-card { padding:1rem; font-size:1.4rem; }
+    .wander-editorial__demo-card small { font-size:1.2rem; }
+    .wander-editorial__tile-copy { inset:auto 1.2rem 1.2rem; max-width:85%; }
+    .wander-editorial__tile-copy strong { font-size:2.8rem; }
+  }
+  @media screen and (min-width:750px) and (max-width:989px) { .wander-editorial__grid { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial product grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Product collection" },
+    { "type": "inline_richtext", "id": "title", "label": "Heading", "default": "Bestsellers" },
+    { "type": "select", "id": "heading_size", "label": "Heading size", "default": "h1", "options": [{ "value": "h2", "label": "Small" }, { "value": "h1", "label": "Medium" }, { "value": "h0", "label": "Large" }] },
+    { "type": "select", "id": "layout", "label": "Section layout", "default": "mosaic", "options": [{ "value": "mosaic", "label": "Editorial mosaic" }, { "value": "products_video", "label": "Products then wide video" }] },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "checkbox", "id": "show_newest_first", "label": "Show newest products first", "default": false },
+    { "type": "header", "content": "Model image tile" },
+    { "type": "range", "id": "model_tile_after", "label": "Place after product", "min": 1, "max": 8, "step": 1, "default": 4 },
+    { "type": "image_picker", "id": "model_image", "label": "Model image" },
+    { "type": "text", "id": "model_eyebrow", "label": "Small text", "default": "Wander in colour" },
+    { "type": "text", "id": "model_heading", "label": "Heading", "default": "Made for your journey" },
+    { "type": "url", "id": "model_link", "label": "Link" },
+    { "type": "header", "content": "Video tile" },
+    { "type": "range", "id": "video_tile_after", "label": "Place after product", "min": 1, "max": 8, "step": 1, "default": 6 },
+    { "type": "video", "id": "feature_video", "label": "Autoplay video" },
+    { "type": "image_picker", "id": "video_poster", "label": "Fallback image" },
+    { "type": "text", "id": "video_eyebrow", "label": "Small text", "default": "Designed to go" },
+    { "type": "text", "id": "video_heading", "label": "Heading", "default": "Pack your personality" },
+    { "type": "url", "id": "video_link", "label": "Link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Editorial product grid" }]
+}
+{% endschema %}

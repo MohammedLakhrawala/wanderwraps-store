@@ -1,0 +1,118 @@
+<section class="wander-category-nav color-{{ section.settings.color_scheme }} gradient">
+  <nav class="wander-category-nav__breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}" aria-label="Home">
+      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M3.5 10.5 12 3l8.5 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5a1.5 1.5 0 0 1-1.5-1.5v-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </a>
+    <span class="wander-category-nav__breadcrumb-separator" aria-hidden="true">›</span>
+    <span aria-current="page">{{ collection.title | default: 'Products' | escape }}</span>
+  </nav>
+  <div class="page-width">
+    <div class="wander-category-nav__intro">
+      <p>{{ section.settings.eyebrow | escape }}</p>
+      <h2>{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="wander-category-nav__rail" role="list">
+      {% for block in section.blocks %}
+        {% liquid
+          assign category_title = block.settings.label
+          assign category_url = block.settings.link
+          assign category_image = block.settings.image
+          if block.settings.collection != blank
+            assign category_title = block.settings.collection.title
+            assign category_url = block.settings.collection.url
+            if block.settings.collection.featured_image != blank
+              assign category_image = block.settings.collection.featured_image
+            endif
+          elsif block.settings.tag != blank and block.settings.link == blank
+            assign encoded_tag = block.settings.tag | url_encode
+            assign category_url = routes.all_products_collection_url | append: '?filter.p.tag=' | append: encoded_tag
+          endif
+
+          if category_image == blank and category_url contains '/collections/'
+            assign category_handle = category_url | split: '/collections/' | last | split: '?' | first
+            assign linked_collection = collections[category_handle]
+            if linked_collection != blank
+              if linked_collection.featured_image != blank
+                assign category_image = linked_collection.featured_image
+              elsif linked_collection.products.first.featured_image != blank
+                assign category_image = linked_collection.products.first.featured_image
+              endif
+            endif
+          endif
+        %}
+        <a class="wander-category-nav__card{% if block.settings.featured %} wander-category-nav__card--featured{% endif %}" href="{{ category_url | default: routes.all_products_collection_url }}" role="listitem" {{ block.shopify_attributes }}>
+          <span class="wander-category-nav__image">
+            {% if category_image != blank %}
+              {{ category_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160, 240, 360, 480' }}
+            {% else %}
+              <img src="{{ 'wanderwraps-hero.png' | asset_url }}" alt="{{ category_title | escape }}" width="1536" height="1024" loading="lazy">
+            {% endif %}
+          </span>
+          <span>{{ category_title | escape }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wander-category-nav { padding:0 0 2.8rem; }
+  .wander-category-nav__breadcrumb { display:flex; align-items:center; gap:.9rem; min-height:5.2rem; padding:0 2.4rem; margin-bottom:2.6rem; background:rgba(var(--color-foreground), .045); color:rgb(var(--color-foreground)); font-size:1.35rem; font-weight:600; }
+  .wander-category-nav__breadcrumb a { display:inline-flex; align-items:center; gap:.65rem; color:inherit; text-decoration:none; }
+  .wander-category-nav__breadcrumb a:hover { text-decoration:underline; text-underline-offset:.25rem; }
+  .wander-category-nav__breadcrumb svg { width:1.8rem; height:1.8rem; }
+  .wander-category-nav__breadcrumb-separator { font-size:2rem; font-weight:400; line-height:1; opacity:.7; }
+  .wander-category-nav__intro { display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; margin-bottom:1.8rem; }
+  .wander-category-nav__intro p { margin:0; color:rgba(var(--color-foreground), .7); font-size:1.05rem; letter-spacing:.16em; text-transform:uppercase; }
+  .wander-category-nav__intro h2 { margin:0; color:#174c34; font-size:clamp(2.8rem, 3vw, 4.3rem); line-height:1; }
+  .wander-category-nav__rail { display:grid; grid-template-columns:repeat(7, minmax(9rem, 1fr)); gap:1.4rem; }
+  .wander-category-nav__card { display:flex; flex-direction:column; align-items:center; gap:.85rem; color:rgb(var(--color-foreground)); font-size:1.2rem; font-weight:800; letter-spacing:.025em; text-align:center; text-decoration:none; }
+  .wander-category-nav__image { display:block; width:100%; aspect-ratio:1 / 1; overflow:hidden; background:#f0e5d3; border:1px solid rgba(40,92,61,.14); border-radius:.45rem; box-shadow:0 .4rem 1.1rem rgba(20,56,38,.08); transition:transform .25s ease, box-shadow .25s ease; }
+  .wander-category-nav__image img { width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+  .wander-category-nav__card--featured .wander-category-nav__image { border:2px solid #285c3d; box-shadow:0 0 0 .35rem rgba(40,92,61,.1), 0 .4rem 1.1rem rgba(20,56,38,.08); }
+  .wander-category-nav__card:hover .wander-category-nav__image { transform:translateY(-.3rem); box-shadow:0 .9rem 1.7rem rgba(20,56,38,.18); }
+  .wander-category-nav__card:hover .wander-category-nav__image img { transform:scale(1.05); }
+  .wander-category-nav__card:hover { color:#285c3d; }
+  @media screen and (min-width:750px) and (max-width:989px) { .wander-category-nav__rail { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+  @media screen and (max-width:749px) {
+    .wander-category-nav { padding-bottom:1.5rem; }
+    .wander-category-nav__breadcrumb { min-height:5.2rem; margin-bottom:1.8rem; padding-inline:1.5rem; font-size:1.25rem; }
+    .wander-category-nav__breadcrumb svg { width:1.6rem; height:1.6rem; }
+    .wander-category-nav__intro { align-items:flex-start; flex-direction:column; gap:.45rem; margin-bottom:1.2rem; }
+    .wander-category-nav__intro h2 { font-size:2.8rem; line-height:1.05; }
+    .wander-category-nav__intro p { font-size:1rem; }
+    .wander-category-nav__rail { display:flex; gap:1rem; overflow-x:auto; overscroll-behavior-inline:contain; padding:.45rem .2rem 1.2rem; scroll-snap-type:inline mandatory; scrollbar-width:none; }
+    .wander-category-nav__rail::-webkit-scrollbar { display:none; }
+    .wander-category-nav__card { flex:0 0 9.5rem; gap:.7rem; font-size:1.2rem; scroll-snap-align:start; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Category navigation",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "Browse by design" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your travel style" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Category" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "tag", "label": "Product tag fallback", "info": "Used when no collection or link is selected. Must exactly match the product tag." },
+        { "type": "checkbox", "id": "featured", "label": "Highlight category", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Category navigation", "blocks": [{ "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }]}]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+<section class="wander-demo-product color-{{ section.settings.color_scheme }} gradient">
+  <div class="wander-demo-product__breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">›</span><a href="{{ routes.all_products_collection_url }}">Products</a><span aria-hidden="true">›</span><span aria-current="page">Demo preview</span>
+  </div>
+  <div class="page-width wander-demo-product__layout">
+    <div class="wander-demo-product__media">
+      <img src="{{ 'wanderwraps-hero.png' | asset_url }}" alt="Demo WanderWraps luggage cover" width="1536" height="1024">
+      <span class="wander-demo-product__sticker">carry<br>your<br>personality</span>
+    </div>
+    <div class="wander-demo-product__info">
+      <p class="wander-demo-product__eyebrow" data-demo-badge>Anime energy</p>
+      <h1 data-demo-title>Anime Odyssey Cover</h1>
+      <p class="wander-demo-product__price" data-demo-price>₹799</p>
+      <p class="wander-demo-product__description" data-demo-description>Bold travel energy for every next plot twist.</p>
+      <div class="wander-demo-product__option">
+        <span>Choose size</span>
+        <div><button type="button" class="is-active">Small</button><button type="button">Medium</button><button type="button">Large</button></div>
+      </div>
+      <div class="wander-demo-product__option">
+        <span>Pick a colour</span>
+        <div class="wander-demo-product__swatches"><button type="button" class="is-active" aria-label="Forest green"></button><button type="button" aria-label="Cream"></button><button type="button" aria-label="Yellow"></button></div>
+      </div>
+      <button class="button wander-demo-product__button" type="button">Demo preview — add product to enable</button>
+      <div class="wander-demo-product__perks"><span>✦ Size-ready fit</span><span>✦ Easy to spot</span><span>✦ Made for your next plot twist</span></div>
+    </div>
+  </div>
+  <div class="wander-demo-product__marquee"><div>MADE FOR YOUR NEXT PLOT TWIST <b>✦</b> MADE FOR YOUR NEXT PLOT TWIST <b>✦</b> MADE FOR YOUR NEXT PLOT TWIST <b>✦</b></div></div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var products = [
+      ['Anime Odyssey Cover', '₹799', 'Anime energy', 'Bold travel energy for every next plot twist.'],
+      ['Cartoon Chaos Cover', '₹799', 'Cute chaos', 'A playful print for luggage that refuses to blend in.'],
+      ['Street Rider Cover', '₹849', 'Road trip', 'A high-energy cover inspired by late-night roads and last-minute getaways.'],
+      ['Hero Mode Cover', '₹849', 'Hero mode', 'For travellers who always arrive as the main character.'],
+      ['All-Over Energy Cover', '₹899', 'Full print', 'Maximum print, maximum personality, zero boring baggage claim moments.'],
+      ['Clear It Cover', '₹699', 'Clean look', 'A clean, understated protective layer with quiet confidence.'],
+      ['Custom Name Cover', '₹999', 'Make it yours', 'Add your own name or idea and make your case unmistakably yours.'],
+      ['Weekend Icon Cover', '₹849', 'Most loved', 'Your travel-ready signature design for weekends away and everything after.']
+    ];
+    var current = Number(new URLSearchParams(window.location.search).get('demo'));
+    if (!Number.isInteger(current) || !products[current]) return;
+    document.querySelector('[data-demo-title]').textContent = products[current][0];
+    document.querySelector('[data-demo-price]').textContent = products[current][1];
+    document.querySelector('[data-demo-badge]').textContent = products[current][2];
+    document.querySelector('[data-demo-description]').textContent = products[current][3];
+    document.title = products[current][0] + ' | WanderWraps';
+  });
+</script>
+
+{% stylesheet %}
+  .wander-demo-product { overflow:hidden; padding-bottom:0; }
+  .wander-demo-product__breadcrumb { display:flex; align-items:center; gap:.9rem; min-height:6rem; margin-bottom:4rem; padding:0 2.4rem; background:rgba(var(--color-foreground), .045); font-size:1.35rem; font-weight:600; }
+  .wander-demo-product__breadcrumb a { color:inherit; text-decoration:none; } .wander-demo-product__breadcrumb a:hover { text-decoration:underline; text-underline-offset:.25rem; }
+  .wander-demo-product__breadcrumb span[aria-hidden='true'] { font-size:2rem; font-weight:400; opacity:.65; }
+  .wander-demo-product__layout { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(32rem, .85fr); gap:clamp(3rem, 7vw, 10rem); align-items:center; padding-bottom:6rem; }
+  .wander-demo-product__media { position:relative; aspect-ratio:1 / 1; overflow:hidden; background:#e7d8c2; }
+  .wander-demo-product__media img { width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .wander-demo-product__media:hover img { transform:scale(1.04) rotate(-.6deg); }
+  .wander-demo-product__sticker { position:absolute; right:1.5rem; bottom:1.5rem; display:grid; width:10rem; aspect-ratio:1; place-items:center; border:2px solid #285c3d; border-radius:50%; background:#f2b748; color:#163c29; font-size:1.1rem; font-weight:800; letter-spacing:.07em; line-height:1; text-align:center; text-transform:uppercase; transform:rotate(9deg); }
+  .wander-demo-product__info { padding:3rem; border:1px solid rgba(var(--color-foreground), .14); background:rgba(var(--color-foreground), .025); }
+  .wander-demo-product__eyebrow { margin:0 0 1.6rem; color:#285c3d; font-size:1.15rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+  .wander-demo-product__info h1 { margin:0; font-size:clamp(3.8rem, 5vw, 6.4rem); line-height:.95; }
+  .wander-demo-product__price { margin:1.5rem 0; font-size:2.2rem; font-weight:700; }
+  .wander-demo-product__description { max-width:42rem; margin:0 0 3rem; font-size:1.65rem; line-height:1.5; }
+  .wander-demo-product__option { display:grid; gap:1.1rem; padding:2rem 0; border-top:1px solid rgba(var(--color-foreground), .14); font-size:1.35rem; font-weight:700; }
+  .wander-demo-product__option > div { display:flex; gap:.8rem; }
+  .wander-demo-product__option button { min-width:6.7rem; min-height:4rem; border:1px solid rgba(var(--color-foreground), .25); background:transparent; cursor:pointer; }
+  .wander-demo-product__option button.is-active { border:2px solid #285c3d; background:#e7d8c2; }
+  .wander-demo-product__swatches button { min-width:2.7rem; width:2.7rem; min-height:2.7rem; border-radius:50%; background:#285c3d; }
+  .wander-demo-product__swatches button:nth-child(2) { background:#e7d8c2; } .wander-demo-product__swatches button:nth-child(3) { background:#f2b748; }
+  .wander-demo-product__button { width:100%; margin-top:2rem; background:#285c3d; opacity:.75; cursor:not-allowed; }
+  .wander-demo-product__perks { display:grid; gap:.8rem; margin-top:2.3rem; font-size:1.35rem; }
+  .wander-demo-product__marquee { overflow:hidden; padding:1.5rem 0; border-block:1px solid rgba(var(--color-foreground), .18); white-space:nowrap; }
+  .wander-demo-product__marquee div { display:inline-block; font-size:1.3rem; font-weight:800; letter-spacing:.14em; animation:wander-demo-marquee 22s linear infinite; } .wander-demo-product__marquee b { color:#285c3d; font-size:1.8rem; margin:0 2rem; }
+  @keyframes wander-demo-marquee { to { transform:translateX(-33.333%); } }
+  @media screen and (max-width:989px) { .wander-demo-product__layout { grid-template-columns:1fr; max-width:72rem; gap:2.5rem; } .wander-demo-product__media { max-width:68rem; } }
+  @media screen and (max-width:749px) { .wander-demo-product__breadcrumb { min-height:5.2rem; margin-bottom:2.4rem; padding:0 1.5rem; font-size:1.2rem; } .wander-demo-product__layout { gap:2rem; padding-bottom:4rem; } .wander-demo-product__info { padding:2rem 1.5rem; } .wander-demo-product__info h1 { font-size:4rem; } .wander-demo-product__description { margin-bottom:2.4rem; font-size:1.55rem; } .wander-demo-product__option { padding:1.6rem 0; } .wander-demo-product__option > div { flex-wrap:wrap; } .wander-demo-product__sticker { width:8rem; font-size:.95rem; } .wander-demo-product__perks { font-size:1.25rem; } }
+  @media (prefers-reduced-motion: reduce) { .wander-demo-product__media img { transition:none; } .wander-demo-product__media:hover img { transform:none; } .wander-demo-product__marquee div { animation:none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Demo product detail",
+  "tag": "section",
+  "class": "section",
+  "settings": [{ "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }]
+}
+{% endschema %}

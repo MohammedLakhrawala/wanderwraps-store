@@ -1,0 +1,54 @@
+<section class="wander-product-vibes color-{{ section.settings.color_scheme }} gradient">
+  <div class="wander-product-vibes__marquee" aria-label="WanderWraps promises">
+    <div class="wander-product-vibes__marquee-track">
+      <span>{{ section.settings.marquee_text | escape }}</span><b>✦</b><span>{{ section.settings.marquee_text | escape }}</span><b>✦</b><span>{{ section.settings.marquee_text | escape }}</span><b>✦</b><span>{{ section.settings.marquee_text | escape }}</span><b>✦</b>
+    </div>
+  </div>
+  <div class="page-width wander-product-vibes__grid">
+    {% for block in section.blocks %}
+      <article class="wander-product-vibes__card{% if forloop.index == 2 %} wander-product-vibes__card--tilt{% endif %}" {{ block.shopify_attributes }}>
+        <span class="wander-product-vibes__number">0{{ forloop.index }}</span>
+        <h2>{{ block.settings.heading | escape }}</h2>
+        <p>{{ block.settings.text | escape }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .wander-product-vibes { overflow:hidden; padding:0 0 6rem; }
+  .wander-product-vibes__marquee { overflow:hidden; padding:1.4rem 0; border-block:1px solid rgba(var(--color-foreground), .18); white-space:nowrap; }
+  .wander-product-vibes__marquee-track { display:flex; width:max-content; align-items:center; gap:2.4rem; font-size:1.35rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; animation:wander-product-marquee 24s linear infinite; }
+  .wander-product-vibes__marquee-track b { color:#285c3d; font-size:2rem; }
+  .wander-product-vibes__grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; padding-top:5rem; }
+  .wander-product-vibes__card { min-height:18rem; padding:2.6rem; border:1px solid rgba(var(--color-foreground), .14); background:rgba(var(--color-foreground), .025); transition:transform .25s ease, background .25s ease; }
+  .wander-product-vibes__card:hover { background:#e7d8c2; transform:translateY(-.6rem) rotate(-.5deg); }
+  .wander-product-vibes__card--tilt { transform:rotate(1.1deg); background:#f2b748; }
+  .wander-product-vibes__card--tilt:hover { transform:translateY(-.6rem) rotate(-.2deg); }
+  .wander-product-vibes__number { color:#285c3d; font-size:1.2rem; font-weight:800; letter-spacing:.12em; }
+  .wander-product-vibes__card h2 { margin:1.8rem 0 .8rem; font-size:2.2rem; }
+  .wander-product-vibes__card p { margin:0; font-size:1.5rem; line-height:1.5; }
+  @keyframes wander-product-marquee { to { transform:translateX(-25%); } }
+  @media screen and (max-width:749px) { .wander-product-vibes { padding-bottom:4rem; } .wander-product-vibes__grid { grid-template-columns:1fr; padding-top:3rem; } .wander-product-vibes__card { min-height:0; } }
+  @media (prefers-reduced-motion: reduce) { .wander-product-vibes__marquee-track { animation:none; } .wander-product-vibes__card { transition:none; } .wander-product-vibes__card:hover, .wander-product-vibes__card--tilt, .wander-product-vibes__card--tilt:hover { transform:none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product vibes",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "marquee_text", "label": "Moving text", "default": "Made for your next plot twist" }
+  ],
+  "blocks": [
+    { "type": "benefit", "name": "Benefit", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Your vibe, protected" },
+      { "type": "text", "id": "text", "label": "Text", "default": "A cover that keeps your luggage looking like you." }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Product vibes", "blocks": [{ "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }] }]
+}
+{% endschema %}

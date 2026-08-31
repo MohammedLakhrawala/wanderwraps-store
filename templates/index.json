@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wander-hero",
+      "settings": {
+        "image": "shopify://shop_images/download_99b6f075-bfa5-466a-8390-f1d6ecb69aba.png",
+        "image_2": "shopify://shop_images/download_eb01724e-68d3-40f1-a935-e495e3d7d607.png",
+        "video": "shopify://files/videos/Luxury_Travel_Ad_Generation.mp4",
+        "slide_duration": 3,
+        "eyebrow": "WanderWraps travel essentials",
+        "heading": "WanderWraps: protection with personality",
+        "text": "Premium luggage covers made to protect your bag and make it stand out.",
+        "button_label": "Shop WanderWraps",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "bestsellers": {
+      "type": "wander-editorial-grid",
+      "settings": {
+        "collection": "shopify://collections/home-page",
+        "title": "Bestsellers",
+        "heading_size": "h1",
+        "layout": "mosaic",
+        "products_to_show": 6,
+        "show_newest_first": false,
+        "model_tile_after": 4,
+        "model_image": "shopify://shop_images/model_image_wanderwrap.jpg",
+        "model_eyebrow": "Travels better together",
+        "model_heading": "Pack your personality",
+        "model_link": "",
+        "video_tile_after": 6,
+        "feature_video": "shopify://files/videos/video meowji (online-video-cutter.com).mp4",
+        "video_eyebrow": "Made for the miles",
+        "video_heading": "Take your cover everywhere",
+        "video_link": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "new_arrivals": {
+      "type": "wander-editorial-grid",
+      "settings": {
+        "collection": "shopify://collections/all",
+        "title": "New arrivals",
+        "heading_size": "h1",
+        "layout": "mosaic",
+        "products_to_show": 4,
+        "show_newest_first": true,
+        "model_tile_after": 4,
+        "model_eyebrow": "Fresh for take-off",
+        "model_heading": "Meet the new wraps",
+        "model_link": "",
+        "video_tile_after": 6,
+        "video_eyebrow": "Your luggage, your story",
+        "video_heading": "Built to roam",
+        "video_link": "",
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "bestsellers",
+    "new_arrivals"
+  ]
+}

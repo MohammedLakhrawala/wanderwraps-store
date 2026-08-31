@@ -1,0 +1,25 @@
+Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Variant Price,Variant SKU,Variant Inventory Qty,Variant Inventory Policy,Status
+anime-odyssey-cover,Anime Odyssey Cover,"<p>A bold travel cover for your next plot twist. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,anime,luggage-cover",TRUE,Size,Small,799.00,WW-ANIME-S,20,deny,active
+anime-odyssey-cover,,,,,,,,Size,Medium,899.00,WW-ANIME-M,20,deny,active
+anime-odyssey-cover,,,,,,,,Size,Large,999.00,WW-ANIME-L,20,deny,active
+cartoon-chaos-cover,Cartoon Chaos Cover,"<p>Playful prints for luggage that refuses to blend in. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,cartoon,luggage-cover",TRUE,Size,Small,799.00,WW-CARTOON-S,20,deny,active
+cartoon-chaos-cover,,,,,,,,Size,Medium,899.00,WW-CARTOON-M,20,deny,active
+cartoon-chaos-cover,,,,,,,,Size,Large,999.00,WW-CARTOON-L,20,deny,active
+street-rider-cover,Street Rider Cover,"<p>High-energy cover inspired by late-night roads and last-minute getaways. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,cars,luggage-cover",TRUE,Size,Small,849.00,WW-RIDER-S,20,deny,active
+street-rider-cover,,,,,,,,Size,Medium,949.00,WW-RIDER-M,20,deny,active
+street-rider-cover,,,,,,,,Size,Large,1049.00,WW-RIDER-L,20,deny,active
+hero-mode-cover,Hero Mode Cover,"<p>For the traveller who always arrives as the main character. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,marvel,luggage-cover",TRUE,Size,Small,849.00,WW-HERO-S,20,deny,active
+hero-mode-cover,,,,,,,,Size,Medium,949.00,WW-HERO-M,20,deny,active
+hero-mode-cover,,,,,,,,Size,Large,1049.00,WW-HERO-L,20,deny,active
+all-over-energy-cover,All-Over Energy Cover,"<p>Maximum print, maximum personality. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,full-print,luggage-cover",TRUE,Size,Small,899.00,WW-ENERGY-S,20,deny,active
+all-over-energy-cover,,,,,,,,Size,Medium,999.00,WW-ENERGY-M,20,deny,active
+all-over-energy-cover,,,,,,,,Size,Large,1099.00,WW-ENERGY-L,20,deny,active
+clear-it-cover,Clear It Cover,"<p>A clean, understated protective layer. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,transparent,luggage-cover",TRUE,Size,Small,699.00,WW-CLEAR-S,20,deny,active
+clear-it-cover,,,,,,,,Size,Medium,799.00,WW-CLEAR-M,20,deny,active
+clear-it-cover,,,,,,,,Size,Large,899.00,WW-CLEAR-L,20,deny,active
+custom-name-cover,Custom Name Cover,"<p>Make your travel cover feel unmistakably yours. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,customisable,luggage-cover",TRUE,Size,Small,999.00,WW-CUSTOM-S,20,deny,active
+custom-name-cover,,,,,,,,Size,Medium,1099.00,WW-CUSTOM-M,20,deny,active
+custom-name-cover,,,,,,,,Size,Large,1199.00,WW-CUSTOM-L,20,deny,active
+weekend-icon-cover,Weekend Icon Cover,"<p>A travel-ready signature design for people who pack a personality. Demo product for WanderWraps preview.</p>",WanderWraps,,Luggage Cover,"demo,bestseller,luggage-cover",TRUE,Size,Small,849.00,WW-ICON-S,20,deny,active
+weekend-icon-cover,,,,,,,,Size,Medium,949.00,WW-ICON-M,20,deny,active
+weekend-icon-cover,,,,,,,,Size,Large,1049.00,WW-ICON-L,20,deny,active

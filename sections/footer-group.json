@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "support": {
+          "type": "text",
+          "settings": {
+            "heading": "Need help?",
+            "subtext": "<p>Questions about sizing, custom covers or your order?</p><p><a href=\"/pages/contact\">Contact WanderWraps</a> and we will help you find the right fit.</p>"
+          }
+        },
+        "shop": {
+          "type": "text",
+          "settings": {
+            "heading": "Shop",
+            "subtext": "<p><a href=\"/collections/all\">All luggage covers</a></p><p><a href=\"/collections/all\">Custom covers</a></p><p><a href=\"/collections/all\">New arrivals</a></p>"
+          }
+        },
+        "care": {
+          "type": "text",
+          "settings": {
+            "heading": "Customer care",
+            "subtext": "<p><a href=\"/policies/privacy-policy\">Privacy policy</a></p><p><a href=\"/policies/terms-of-service\">Terms of service</a></p>"
+          }
+        },
+        "vision": {
+          "type": "text",
+          "settings": {
+            "heading": "Why WanderWraps?",
+            "subtext": "<p>We believe every journey deserves protection with personality.</p><p>Our goal is simple: make luggage protection practical, expressive and ready for wherever you are headed next.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "support",
+        "shop",
+        "care",
+        "vision"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "background_video": "shopify://files/videos/no_you_changed_the_product_a_l_gwr_video_mvp.mp4",
+        "background_overlay": 60,
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "instagram_url": "https://www.instagram.com/wander_wraps?igsi=ZzA5azVsbmFhbHVs",
+        "amazon_store_url": "https://www.amazon.in/stores/Wanderwraps/page/3A04B4B1-4E44-4F8F-B686-EA60F1493093?lp_asin=B0GDYTLV8R&ref_=cm_sw_r_apann_ast_store_NDKK9AGE18XS2CHGESB5&store_ref=bl_ast_dp_brandlogo_sto",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

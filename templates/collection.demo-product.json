@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "demo": {
+      "type": "wander-demo-product",
+      "settings": { "color_scheme": "scheme-1" }
+    }
+  },
+  "order": ["demo"]
+}
