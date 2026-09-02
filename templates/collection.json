@@ -16,7 +16,7 @@
         "full_printed": { "type": "category", "settings": { "label": "Full-printed", "link": "shopify://collections/full-printed", "featured": false } },
         "marvel": { "type": "category", "settings": { "label": "Marvel", "link": "shopify://collections/marvels", "featured": false } },
         "cartoon": { "type": "category", "settings": { "label": "Cartoon", "link": "shopify://collections/cartoons", "featured": false } },
-        "anime": { "type": "category", "settings": { "label": "Anime", "link": "/collections/Anime", "featured": false } },
+        "anime": { "type": "category", "settings": { "label": "Anime", "link": "/collections/anime-1", "featured": false } },
         "cars": { "type": "category", "settings": { "label": "Cars", "link": "shopify://collections/cars", "featured": false } },
         "transparent": { "type": "category", "settings": { "label": "Transparent", "link": "shopify://collections/transparent", "featured": false } }
       },

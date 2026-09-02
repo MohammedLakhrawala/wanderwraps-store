@@ -115,6 +115,19 @@
             </span>
             {%- render 'loading-spinner' -%}
           </button>
+          <button
+            type="submit"
+            name="add"
+            data-wander-buy-now="true"
+            class="wander-buy-now button button--full-width button--secondary"
+            {% if product.selected_or_first_available_variant.available == false
+              or quantity_rule_soldout
+              or product.selected_or_first_available_variant == null
+            %}
+              disabled
+            {% endif %}
+          ><span>Buy now</span>{%- render 'loading-spinner' -%}</button>
+
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
           {%- endif -%}

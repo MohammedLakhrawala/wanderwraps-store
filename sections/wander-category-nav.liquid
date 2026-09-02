@@ -40,8 +40,13 @@
               endif
             endif
           endif
+          assign category_path = category_url | split: '?' | first
+          assign category_is_active = false
+          if request.path == category_path
+            assign category_is_active = true
+          endif
         %}
-        <a class="wander-category-nav__card{% if block.settings.featured %} wander-category-nav__card--featured{% endif %}" href="{{ category_url | default: routes.all_products_collection_url }}" role="listitem" {{ block.shopify_attributes }}>
+        <a class="wander-category-nav__card{% if category_is_active %} wander-category-nav__card--featured{% endif %}" href="{{ category_url | default: routes.all_products_collection_url }}" role="listitem" {{ block.shopify_attributes }}>
           <span class="wander-category-nav__image">
             {% if category_image != blank %}
               {{ category_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160, 240, 360, 480' }}

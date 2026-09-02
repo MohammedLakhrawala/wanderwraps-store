@@ -19,6 +19,9 @@ if (!customElements.get('product-form')) {
 
       onSubmitHandler(evt) {
         evt.preventDefault();
+        this.submitButton = evt.submitter || this.submitButton;
+        this.submitButtonText = this.submitButton.querySelector('span');
+        const directCheckout = this.submitButton.dataset.wanderBuyNow === 'true';
         if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
 
         const customImageUpload = this.form.querySelector('[data-custom-image-upload]');
@@ -35,7 +38,7 @@ if (!customElements.get('product-form')) {
 
         this.submitButton.setAttribute('aria-disabled', true);
         this.submitButton.classList.add('loading');
-        this.querySelector('.loading__spinner').classList.remove('hidden');
+        this.submitButton.querySelector('.loading__spinner').classList.remove('hidden');
 
         const config = fetchConfig('javascript');
         config.headers['X-Requested-With'] = 'XMLHttpRequest';
@@ -76,6 +79,11 @@ if (!customElements.get('product-form')) {
               this.submitButtonText.classList.add('hidden');
               soldOutMessage.classList.remove('hidden');
               this.error = true;
+              return;
+            }
+            if (directCheckout) {
+              this.resolveCartLinesUpdate(linesUpdateDeferred);
+              window.location.assign('/checkout');
               return;
             } else if (!this.cart) {
               this.resolveCartLinesUpdate(linesUpdateDeferred);
@@ -124,7 +132,7 @@ if (!customElements.get('product-form')) {
             this.submitButton.classList.remove('loading');
             if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
             if (!this.error) this.submitButton.removeAttribute('aria-disabled');
-            this.querySelector('.loading__spinner').classList.add('hidden');
+            this.submitButton.querySelector('.loading__spinner').classList.add('hidden');
 
             CartPerformance.measureFromEvent("add:user-action", evt);
           });

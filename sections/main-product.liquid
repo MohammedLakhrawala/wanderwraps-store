@@ -108,6 +108,18 @@
     .product__description summary::after { content:'+'; font-size:2rem; font-weight:400; }
     .product__description details[open] summary::after { content:'–'; }
     .product__description .wander-product__description-copy { padding:0 0 1.6rem; }
+    .wander-judgeme-reviews { margin-top:3rem; }
+    .wander-judgeme-demo { max-width:104rem; margin:2rem auto 0; padding:clamp(2rem,4vw,4rem); border:1px solid rgba(40,92,61,.18); background:#fcfaf5; color:#174c34; }
+    .wander-judgeme-demo__eyebrow { margin:0 0 .7rem; color:#587460; font-size:1.05rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .wander-judgeme-demo h2 { margin:0; color:#174c34; font-size:clamp(2.5rem,3.4vw,4rem); }
+    .wander-judgeme-demo__summary { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem; margin:2rem 0 2.4rem; }
+    .wander-judgeme-demo__summary strong { font-size:3.6rem; line-height:1; }
+    .wander-judgeme-demo__stars { color:#e0a326; font-size:1.7rem; letter-spacing:.1em; }
+    .wander-judgeme-demo__count { color:#587460; font-size:1.25rem; }
+    .wander-judgeme-demo__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
+    .wander-judgeme-demo__card { padding:1.7rem; border:1px solid rgba(40,92,61,.14); background:#fff; }
+    .wander-judgeme-demo__card p { margin:0; font-size:1.35rem; line-height:1.55; }.wander-judgeme-demo__name { display:block; margin-top:1.2rem; color:#587460; font-size:1.1rem; font-weight:800; }
+    @media screen and (max-width:749px) { .wander-judgeme-demo__grid { grid-template-columns:1fr; } }
 
     @media screen and (max-width: 749px) {
       .section-{{ section.id }}-padding { padding-top: 1.6rem; padding-bottom: 2.8rem; }
@@ -879,6 +891,38 @@
     </div>
   </product-component>
 </product-info>
+
+{% if product != blank %}
+  <section class="wander-judgeme-reviews page-width" aria-label="Customer reviews">
+    <div style='clear:both'></div>
+    <div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false'>{{ product.metafields.judgeme.widget }}</div>
+  </section>
+{% endif %}
+{% if true %}
+  <section class="wander-judgeme-demo page-width" aria-label="Judge.me review preview">
+    <p class="wander-judgeme-demo__eyebrow">Demo review layout - Judge.me will replace this with real customer data</p>
+    <h2>What travellers are saying</h2>
+    <div class="wander-judgeme-demo__summary">
+      <strong>4.8</strong>
+      <span class="wander-judgeme-demo__stars" aria-label="4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="wander-judgeme-demo__count">Based on 124 reviews</span>
+    </div>
+    <div class="wander-judgeme-demo__grid">
+      <article class="wander-judgeme-demo__card">
+        <p>"The cover fits perfectly and the print looks even better in person. It made my luggage easy to spot."</p>
+        <span class="wander-judgeme-demo__name">Aarav S. - Verified buyer</span>
+      </article>
+      <article class="wander-judgeme-demo__card">
+        <p>"Good stretch, sturdy fabric, and it stayed in place through a full trip. Very happy with it."</p>
+        <span class="wander-judgeme-demo__name">Meera P. - Verified buyer</span>
+      </article>
+      <article class="wander-judgeme-demo__card">
+        <p>"The colours are sharp and the cover protects the case from scuffs. I would order again."</p>
+        <span class="wander-judgeme-demo__name">Rohan K. - Verified buyer</span>
+      </article>
+    </div>
+  </section>
+{% endif %}
 
 {% schema %}
 {

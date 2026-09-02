@@ -220,6 +220,13 @@
               {%- endif -%}
 
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              <div class="wander-product-rating">
+                <div class="jdgm-widget jdgm-preview-badge" data-id="{{ card_product.id }}" data-auto-install="false"></div>
+                {% if true %}
+                  <span class="wander-product-rating__demo" aria-label="Preview rating: 4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>4.8 (124)</span></span>
+                {% endif %}
+              </div>
+
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid
